@@ -1,5 +1,5 @@
-// Set this to the verified KPMC enquiry mailbox before launch.
-const ENQUIRY_EMAIL = "kpmcenterprise@gmail.com";
+// All website enquiry forms open WhatsApp with their submitted details pre-filled.
+const WHATSAPP_NUMBER = "917644841104";
 
 const menu = document.querySelector("#menu");
 const nav = document.querySelector("#nav");
@@ -40,26 +40,23 @@ form?.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
 
-  if (!ENQUIRY_EMAIL || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ENQUIRY_EMAIL)) {
-    status.textContent = "Enquiry setup is unavailable. Please email kpmcenterprise@gmail.com directly.";
-    status.setAttribute("data-state", "pending");
-    return;
-  }
-
   const values = new FormData(form);
-  const subject = encodeURIComponent((values.get("call_date") || values.get("call_time") ? "KPMC call request — " : "KPMC Consultancy enquiry — ") + values.get("interest"));
-  const body = encodeURIComponent([
+  const message = [
+    "KPMC CONSULTANCY — NEW ENQUIRY",
+    "",
     "Name: " + values.get("name"),
     "Email: " + values.get("email"),
-    "Phone: " + (values.get("phone") || "Not provided"),
+    "Phone / WhatsApp: " + values.get("phone"),
     "Preferred call date: " + (values.get("call_date") || "Flexible"),
     "Preferred call time: " + (values.get("call_time") || "Flexible"),
     "Service: " + values.get("interest"),
     "",
     "Requirement:",
     values.get("message")
-  ].join("\n"));
+  ].join("\n");
 
-  status.textContent = "Opening your email application. Review the call request and send it there. KPMC will confirm your appointment.";
-  window.location.href = "mailto:" + ENQUIRY_EMAIL + "?subject=" + subject + "&body=" + body;
+  const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  status.textContent = "WhatsApp is opening with your enquiry. Review the details and tap Send to contact KPMC. Your call will be confirmed separately.";
+  status.setAttribute("data-state", "pending");
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
