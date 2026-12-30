@@ -31,7 +31,7 @@ assert.match(js, /kpmcenterprise@gmail\.com/);
 assert.doesNotMatch(js, /REPLACE_WITH_VERIFIED_BUSINESS_EMAIL/);
 assert.match(js, /form\.reportValidity/);
 assert.match(js, /Preferred call date/);
-assert.match(js, /Preferred call time/);
+assert.match(js, /Preferred call time/);\nassert.match(html, /Send Enquiry on WhatsApp/);\nassert.match(html, /tap Send/i);
 assert.match(js, /Escape/);
 assert.match(css, /:focus-visible/);
 assert.match(css, /prefers-reduced-motion/);
