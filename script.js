@@ -1,5 +1,5 @@
-// Set this to the verified KPMC enquiry mailbox before launch.
-const ENQUIRY_EMAIL = "kpmcenterprise@gmail.com";
+// All website enquiry forms open WhatsApp with their submitted details pre-filled.
+const WHATSAPP_NUMBER = "917644841104";
 
 const menu = document.querySelector("#menu");
 const nav = document.querySelector("#nav");
@@ -40,26 +40,50 @@ form?.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
 
-  if (!ENQUIRY_EMAIL || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ENQUIRY_EMAIL)) {
-    status.textContent = "Enquiry setup is unavailable. Please email kpmcenterprise@gmail.com directly.";
-    status.setAttribute("data-state", "pending");
-    return;
-  }
-
   const values = new FormData(form);
-  const subject = encodeURIComponent((values.get("call_date") || values.get("call_time") ? "KPMC call request — " : "KPMC Consultancy enquiry — ") + values.get("interest"));
-  const body = encodeURIComponent([
+  const message = [
+    "KPMC CONSULTANCY — NEW ENQUIRY",
+    "",
     "Name: " + values.get("name"),
     "Email: " + values.get("email"),
-    "Phone: " + (values.get("phone") || "Not provided"),
+    "Phone / WhatsApp: " + values.get("phone"),
     "Preferred call date: " + (values.get("call_date") || "Flexible"),
     "Preferred call time: " + (values.get("call_time") || "Flexible"),
     "Service: " + values.get("interest"),
     "",
     "Requirement:",
     values.get("message")
-  ].join("\n"));
+  ].join("\n");
 
-  status.textContent = "Opening your email application. Review the call request and send it there. KPMC will confirm your appointment.";
-  window.location.href = "mailto:" + ENQUIRY_EMAIL + "?subject=" + subject + "&body=" + body;
+  const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  status.textContent = "WhatsApp is opening with your enquiry. Review the details and tap Send to contact KPMC. Your call will be confirmed separately.";
+  status.setAttribute("data-state", "pending");
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
+
+/* Scroll-triggered reveals and gentle section choreography. */
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealGroups = [".intro > *",".heading",".cards article",".twocol article",".prices article",".management-package",".quick",".pharmvisual",".pharmgrid > div",".points p",".steps article",".contactgrid > *",".ecosystem-item"];
+  const elements = [...new Set(revealGroups.flatMap((selector) => [...document.querySelectorAll(selector)]))];
+  elements.forEach((element) => {
+    element.setAttribute("data-reveal", "");
+    if (element.matches(".cards article,.prices article,.ecosystem-item,.steps article,.points p")) {
+      const siblingIndex = [...element.parentElement.children].indexOf(element);
+      element.style.setProperty("--reveal-delay", Math.min(siblingIndex, 5) * 75 + "ms");
+    }
+  });
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    elements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+  document.documentElement.classList.add("reveal-ready");
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      currentObserver.unobserve(entry.target);
+    });
+  }, {threshold:0.12,rootMargin:"0px 0px -45px 0px"});
+  elements.forEach((element) => observer.observe(element));
+})();
