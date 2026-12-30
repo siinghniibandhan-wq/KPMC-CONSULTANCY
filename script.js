@@ -47,17 +47,19 @@ form?.addEventListener("submit", (event) => {
   }
 
   const values = new FormData(form);
-  const subject = encodeURIComponent("KPMC Consultancy enquiry — " + values.get("interest"));
+  const subject = encodeURIComponent((values.get("call_date") || values.get("call_time") ? "KPMC call request — " : "KPMC Consultancy enquiry — ") + values.get("interest"));
   const body = encodeURIComponent([
     "Name: " + values.get("name"),
     "Email: " + values.get("email"),
     "Phone: " + (values.get("phone") || "Not provided"),
+    "Preferred call date: " + (values.get("call_date") || "Flexible"),
+    "Preferred call time: " + (values.get("call_time") || "Flexible"),
     "Service: " + values.get("interest"),
     "",
     "Requirement:",
     values.get("message")
   ].join("\n"));
 
-  status.textContent = "Opening your email application. Review the message and send it there.";
+  status.textContent = "Opening your email application. Review the call request and send it there. KPMC will confirm your appointment.";
   window.location.href = "mailto:" + ENQUIRY_EMAIL + "?subject=" + subject + "&body=" + body;
 });
