@@ -8,3 +8,10 @@
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:3px}
 #status[data-state="pending"]{color:#8a5a16;background:#fff7e8;padding:9px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.payment-strip{background:#fff;border-top:1px solid #e7e9ec;border-bottom:1px solid #e7e9ec;color:var(--n)}
+.payment-inner{min-height:72px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.payment-inner>span{font-size:9px;letter-spacing:.16em;font-weight:700;color:#718094}
+.razorpay-wordmark{font:800 22px 'Manrope',Arial,sans-serif;letter-spacing:-.06em;color:#0b4c9b}
+.payment-inner small{font-size:10px;color:#748196}
+@media(max-width:640px){.payment-inner{padding:15px 0;gap:8px}.payment-inner small{width:100%;text-align:center}}
