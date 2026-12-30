@@ -1,5 +1,5 @@
 // Set this to the verified KPMC enquiry mailbox before launch.
-const ENQUIRY_EMAIL = "";
+const ENQUIRY_EMAIL = "kpmcenterprise@gmail.com";
 
 const menu = document.querySelector("#menu");
 const nav = document.querySelector("#nav");
@@ -41,7 +41,7 @@ form?.addEventListener("submit", (event) => {
   if (!form.reportValidity()) return;
 
   if (!ENQUIRY_EMAIL || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ENQUIRY_EMAIL)) {
-    status.textContent = "Enquiry setup is being finalised. Please contact KPMC through its verified business channel; this form is not yet connected.";
+    status.textContent = "Enquiry setup is unavailable. Please email kpmcenterprise@gmail.com directly.";
     status.setAttribute("data-state", "pending");
     return;
   }
