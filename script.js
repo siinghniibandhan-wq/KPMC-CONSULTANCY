@@ -60,3 +60,30 @@ form?.addEventListener("submit", (event) => {
   status.setAttribute("data-state", "pending");
   window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
+
+/* Scroll-triggered reveals and gentle section choreography. */
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealGroups = [".intro > *",".heading",".cards article",".twocol article",".prices article",".management-package",".quick",".pharmvisual",".pharmgrid > div",".points p",".steps article",".contactgrid > *",".ecosystem-item"];
+  const elements = [...new Set(revealGroups.flatMap((selector) => [...document.querySelectorAll(selector)]))];
+  elements.forEach((element) => {
+    element.setAttribute("data-reveal", "");
+    if (element.matches(".cards article,.prices article,.ecosystem-item,.steps article,.points p")) {
+      const siblingIndex = [...element.parentElement.children].indexOf(element);
+      element.style.setProperty("--reveal-delay", Math.min(siblingIndex, 5) * 75 + "ms");
+    }
+  });
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    elements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+  document.documentElement.classList.add("reveal-ready");
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      currentObserver.unobserve(entry.target);
+    });
+  }, {threshold:0.12,rootMargin:"0px 0px -45px 0px"});
+  elements.forEach((element) => observer.observe(element));
+})();
