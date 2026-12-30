@@ -17,7 +17,7 @@
 - `.github/workflows/quality.yml` — automated checks on pushes and pull requests
 
 ## Enquiry handling
-The form validates the visitor's entries and opens their default email application with a pre-filled message addressed to **kpmcenterprise@gmail.com**. The visitor must review and send the email. This static site does not store submissions or send them to a server.
+The form validates the visitor's entries and opens their default email application with a pre-filled enquiry or call request addressed to **kpmcenterprise@gmail.com**. Visitors can request a preferred date and time; KPMC must confirm the appointment. This static site does not store submissions or send them to a server. Call Now uses **+91 7644841104** and WhatsApp opens `https://wa.me/917644841104`.
 
 ## Razorpay
 The footer displays a Razorpay integration information strip only. **No Razorpay checkout, payment collection, API keys, or payment processing is enabled.**
@@ -42,4 +42,4 @@ Open `index.html` in a browser. Run `node tests/smoke-test.mjs` with Node.js 20 
 - Confirm regulated work with appropriate qualified professionals/authorities.
 - Connect the custom domain and test the live site after deployment.
 
-Displayed prices and delivery estimates are indicative; final deliverables and costs must be confirmed in a written proposal.
+Website packages are displayed at starting prices: Normal Website ₹5,999; Full Admin Dashboard Website ₹24,999; Enterprise ₹80,000; Website Management ₹25,000. Final deliverables and costs must be confirmed in a written proposal. The Call Now contact is +91 7644841104.
