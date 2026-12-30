@@ -1,36 +1,45 @@
 # KPMC Consultancy website
 
-Responsive static website for KPMC Consultancy, an initiative of KPMC Enterprises.
+**Legal entity:** KPMC Enterprises  
+**Public brand:** KPMC Consultancy  
+**Enquiry email:** kpmcenterprise@gmail.com  
+**Hosting target:** AWS Amplify Hosting (GitHub-connected static site)
 
 ## Project files
-- `index.html` — home page and enquiry form
-- `styles.css` — responsive visual system and accessibility states
-- `script.js` — mobile navigation, enquiry email preparation and footer year
-- `favicon.svg` — lightweight brand favicon
-- `privacy.html` / `terms.html` — plain-language website notices to review before launch
-- `404.html` — friendly not-found page
+- `index.html` — responsive home page, services, enquiry form and Razorpay integration information strip
+- `styles.css` — responsive styling and accessibility states
+- `script.js` — mobile navigation and enquiry email preparation
+- `favicon.svg` — brand favicon
+- `privacy.html` / `terms.html` — starter notices requiring owner/legal review
+- `404.html` — not-found page
+- `amplify.yml` — AWS Amplify build specification
 - `tests/smoke-test.mjs` — dependency-free structural smoke checks
 - `.github/workflows/quality.yml` — automated checks on pushes and pull requests
 
-## Run locally
-Open `index.html` in a browser. No build step or package installation is needed.
+## Enquiry handling
+The form validates the visitor's entries and opens their default email application with a pre-filled message addressed to **kpmcenterprise@gmail.com**. The visitor must review and send the email. This static site does not store submissions or send them to a server.
 
-Run the smoke checks with Node.js 20 or later:
-```sh
-node tests/smoke-test.mjs
-```
+## Razorpay
+The footer displays a Razorpay integration information strip only. **No Razorpay checkout, payment collection, API keys, or payment processing is enabled.**
 
-## Required before public launch
-1. Set `ENQUIRY_EMAIL` in `script.js` to the verified KPMC business mailbox. The form intentionally does not send to a placeholder address.
-2. Confirm the legal entity name, business address, phone/WhatsApp, service scope and final pricing.
-3. Review the privacy and terms notices with the business owner/legal adviser; they are starter disclosures, not legal advice or a substitute for a tailored contract.
-4. Configure a real enquiry endpoint or CRM if enquiries must be transmitted and stored centrally. The current static form uses the visitor's email application after the mailbox is configured; it does not store submissions.
-5. Connect Razorpay only after merchant credentials and a secure server-side integration exist, including order creation, signature verification, webhooks, refunds and applicable policy pages. No payment processing is enabled.
-6. Confirm applicable tax, incorporation, professional-services and pharmacy regulations with the relevant qualified professionals/authorities. The pharmacy page is an information-publishing solution, not a compliance certification.
-7. Choose a hosting provider, connect the domain, enable HTTPS and verify the live domain before adding canonical URLs, sitemap and search-console ownership.
+## AWS Amplify Hosting setup
+1. In AWS Amplify Console, choose **Create new app → Host web app → GitHub**.
+2. Authorise Amplify to access this repository and select `siinghniibandhan-wq/KPMC-CONSULTANCY`, branch `main`.
+3. Accept the repository's `amplify.yml` build settings. This is a static HTML/CSS/JS site; no framework build or environment variables are required.
+4. Save and deploy. Amplify will publish commits pushed to `main`.
+5. In Amplify Hosting → Domain management, attach your domain, follow the DNS instructions and wait for HTTPS certificate validation.
+6. Test the deployed home page, mobile navigation, internal links, enquiry email flow and 404 page.
 
-## Deployment
-The site is static and can be hosted on GitHub Pages, Cloudflare Pages, Netlify or any standard static host. GitHub Pages must be enabled for this repository in its Settings → Pages area; this repository change alone does not publish the site.
+**Deployment status:** The repository is configured for Amplify. The AWS Amplify app has not been created or deployed; that requires access to the AWS account/Amplify Console.
 
-## Scope and pricing
-Package prices and delivery estimates are indicative website package information. Confirm the exact deliverables, exclusions, taxes, recurring costs and timeline in a written proposal before accepting payment.
+## Local checks
+Open `index.html` in a browser. Run `node tests/smoke-test.mjs` with Node.js 20 or later.
+
+## Launch review
+- Confirm the registered business address and privacy contact details.
+- Review the privacy and terms notices against actual hosting/logging and business practices.
+- Confirm final scope, prices, taxes, recurring charges and service agreement.
+- Confirm regulated work with appropriate qualified professionals/authorities.
+- Connect the custom domain and test the live site after deployment.
+
+Displayed prices and delivery estimates are indicative; final deliverables and costs must be confirmed in a written proposal.
